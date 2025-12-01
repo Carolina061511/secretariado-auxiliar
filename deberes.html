@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Deberes — Proyecto: Deberes y Derechos</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{
+      --primary: #0f4fb8;
+      --accent: #2b6cb0;
+      --muted: #6b7280;
+      --card-bg: #ffffff;
+      --bg: #f1f5f9;
+    }
+    body { background:var(--bg); color:#071023; font-family: 'Segoe UI', Inter, Arial, sans-serif; -webkit-font-smoothing:antialiased; margin:0; }
+    .site-header {
+      background: linear-gradient(90deg,var(--primary),var(--accent));
+      color: white;
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 80;
+    }
+    .header-inner { max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { display:flex; gap:12px; align-items:center; }
+    .logo { width:56px; height:56px; object-fit:cover; border-radius:8px; }
+    .site-title { margin:0; font-size:1.05rem; font-weight:800; color:#fff; }
+    .site-sub { margin:0; color:rgba(255,255,255,0.9); font-size:0.95rem; }
+
+    .page-hero { max-width:1100px; margin:22px auto; padding:18px; display:flex; gap:18px; align-items:center; }
+    .hero-left { flex:1; }
+
+    h1{ margin:0; color:var(--primary); font-size:1.4rem; }
+    .lead { color:var(--muted); margin-top:8px; line-height:1.5; }
+
+    .grid { max-width:1100px; margin:12px auto 36px; padding:18px; display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+
+    .card {
+      background:var(--card-bg);
+      padding:16px;
+      border-radius:14px;
+      box-shadow:0 14px 36px rgba(7,16,35,0.06);
+      transition:transform 260ms ease, box-shadow 260ms ease;
+      border-left:6px solid var(--primary);
+    }
+    .card:hover { transform:translateY(-6px); box-shadow:0 26px 60px rgba(7,16,35,0.10); }
+
+    .card h3 { margin:0 0 8px 0; color:var(--primary); font-size:1.15rem; }
+    .card p { margin:6px 0; color:#374151; line-height:1.45; }
+
+    .example { margin-top:8px; padding:10px; background:#f6f9ff; border-radius:8px; color:#0b3b7a; font-weight:600; }
+
+    .back-row { max-width:1100px; margin:0 auto 40px; padding:0 18px; }
+    .back { display:inline-block; margin-top:12px; padding:10px 14px; border-radius:10px; font-weight:700; text-decoration:none; color:var(--primary); border:2px solid var(--primary); background:transparent; }
+    .back:hover { background:var(--primary); color:white; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="imagenes/g.png" alt="Logo" class="logo">
+        <div>
+          <div class="site-title">Proyecto: Deberes y Derechos</div>
+          <div class="site-sub">Guía interactiva para estudiantes</div>
+        </div>
+      </div>
+
+      <nav aria-label="Principal">
+        <a class="back" href="index.html" style="margin-right:8px;">← Volver al proyecto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="hero-left">
+      <h1>Deberes del trabajador</h1>
+      <p class="lead">Estos deberes ayudan a mantener el orden, la seguridad y la eficiencia en el trabajo. Cada tarjeta incluye un ejemplo práctico para entender mejor cómo se aplican.</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="grid" aria-label="Lista de deberes">
+
+      <article class="card">
+        <h3>Cumplir el contrato</h3>
+        <p>Realizar puntualmente las tareas y responsabilidades acordadas en el contrato de trabajo, con la diligencia y calidad requeridas por el puesto.</p>
+        <div class="example">Ejemplo: Si tu contrato indica atención al público en horario de 8:00 a 4:00, debes cumplir ese horario y las funciones acordadas.</div>
+      </article>
+
+      <article class="card">
+        <h3>Respetar normas y procedimientos</h3>
+        <p>Seguir las políticas internas, reglamentos de seguridad e higiene, y cualquier procedimiento establecido para la operación segura y ordenada del centro de trabajo.</p>
+        <div class="example">Ejemplo: Usar el equipo de protección personal (EPP) obligatorio en un área industrial y cumplir las instrucciones de seguridad.</div>
+      </article>
+
+      <article class="card">
+        <h3>Puntualidad y asistencia</h3>
+        <p>Presentarse en el lugar y tiempo de trabajo acordado, y notificar con la debida antelación ausencias o retrasos según las normas del empleador.</p>
+        <div class="example">Ejemplo: Llegar a tiempo para tu turno y avisar al supervisor si vas a faltar por enfermedad.</div>
+      </article>
+
+      <article class="card">
+        <h3>Confidencialidad</h3>
+        <p>Guardar reserva sobre la información sensible de la empresa y clientes a la que se tenga acceso por razones del trabajo, evitando divulgaciones no autorizadas.</p>
+        <div class="example">Ejemplo: No compartir contraseñas, datos de clientes o informes internos fuera del ámbito autorizado.</div>
+      </article>
+
+      <article class="card">
+        <h3>Reportar incidentes y riesgos</h3>
+        <p>Informar inmediatamente sobre accidentes, condiciones inseguras o cualquier incidente que pueda afectar la salud o seguridad en el trabajo.</p>
+        <div class="example">Ejemplo: Avisar al área de seguridad si se detecta un cable pelado o una fuga de sustancias peligrosas.</div>
+      </article>
+
+      <article class="card">
+        <h3>Usar correctamente materiales y equipos</h3>
+        <p>Cuidar y emplear de forma adecuada las herramientas, equipos y recursos facilitados por la empresa, evitando desperdicios o daños por negligencia.</p>
+        <div class="example">Ejemplo: Mantener en buen estado el equipo de oficina y reportar cualquier fallo al técnico responsable.</div>
+      </article>
+
+      <article class="card">
+        <h3>Disciplina y respeto</h3>
+        <p>Mantener conductas de orden, respeto y profesionalismo en el trato con colegas, superiores y clientes, fomentando un ambiente laboral sano.</p>
+        <div class="example">Ejemplo: Evitar discusiones agresivas y resolver conflictos mediante los canales internos de la empresa.</div>
+      </article>
+
+      <article class="card">
+        <h3>Colaboración y trabajo en equipo</h3>
+        <p>Participar activamente en tareas colectivas, apoyar a compañeros y contribuir al cumplimiento de metas del área y de la empresa.</p>
+        <div class="example">Ejemplo: Ayudar a un compañero con una carga de trabajo puntual para cumplir una entrega conjunta.</div>
+      </article>
+
+      <article class="card">
+        <h3>Respeto a la jerarquía y a las instrucciones</h3>
+        <p>Atender las directrices de supervisores y coordinadores, salvo cuando dichas instrucciones sean ilegales o peligrosas; en esos casos se debe reportar y documentar.</p>
+        <div class="example">Ejemplo: Seguir las instrucciones operativas del jefe y, si algo parece inseguro, solicitar clarificaciones por escrito.</div>
+      </article>
+
+      <article class="card">
+        <h3>Capacitación continua</h3>
+        <p>Participar en las capacitaciones y actualizaciones que ofrezca la empresa para mejorar habilidades y reducir riesgos laborales.</p>
+        <div class="example">Ejemplo: Asistir a un curso interno de atención al cliente o manejo de equipos cuando sea programado por la empresa.</div>
+      </article>
+
+    </section>
+
+    <div class="back-row" style="padding:0 18px 40px;">
+      <a class="back" href="index.html">← Volver al proyecto</a>
+    </div>
+  </main>
+
+  <footer style="text-align:center;padding:18px 0;color:#374151;">
+    © 2025 Derechos y Deberes — Rosa Carolina
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Derechos — Proyecto: Deberes y Derechos</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{
+      --primary: #0f4fb8;
+      --accent: #2b6cb0;
+      --muted: #6b7280;
+      --card-bg: #ffffff;
+      --bg: #f1f5f9;
+    }
+    body { background:var(--bg); color:#071023; font-family: 'Segoe UI', Inter, Arial, sans-serif; -webkit-font-smoothing:antialiased; margin:0; }
+    .site-header {
+      background: linear-gradient(90deg,var(--primary),var(--accent));
+      color: white;
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 80;
+    }
+    .header-inner { max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { display:flex; gap:12px; align-items:center; }
+    .logo { width:56px; height:56px; object-fit:cover; border-radius:8px; }
+    .site-title { margin:0; font-size:1.05rem; font-weight:800; color:#fff; }
+    .site-sub { margin:0; color:rgba(255,255,255,0.9); font-size:0.95rem; }
+
+    .page-hero { max-width:1100px; margin:22px auto; padding:18px; display:flex; gap:18px; align-items:center; }
+    .hero-left { flex:1; }
+
+    h1{ margin:0; color:var(--primary); font-size:1.4rem; }
+    .lead { color:var(--muted); margin-top:8px; line-height:1.5; }
+
+    .grid { max-width:1100px; margin:12px auto 36px; padding:18px; display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+
+    .card {
+      background:var(--card-bg);
+      padding:16px;
+      border-radius:14px;
+      box-shadow:0 14px 36px rgba(7,16,35,0.06);
+      transition:transform 260ms ease, box-shadow 260ms ease;
+      border-left:6px solid var(--primary);
+    }
+    .card:hover { transform:translateY(-6px); box-shadow:0 26px 60px rgba(7,16,35,0.10); }
+
+    .card h3 { margin:0 0 8px 0; color:var(--primary); font-size:1.15rem; }
+    .card p { margin:6px 0; color:#374151; line-height:1.45; }
+
+    .example { margin-top:8px; padding:10px; background:#f6f9ff; border-radius:8px; color:#0b3b7a; font-weight:600; }
+
+    .back-row { max-width:1100px; margin:0 auto 40px; padding:0 18px; }
+    .back { display:inline-block; margin-top:12px; padding:10px 14px; border-radius:10px; font-weight:700; text-decoration:none; color:var(--primary); border:2px solid var(--primary); background:transparent; }
+    .back:hover { background:var(--primary); color:white; }
+
+    @media (max-width:920px){
+      .grid { padding:12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="imagenes/g.png" alt="Logo" class="logo">
+        <div>
+          <div class="site-title">Proyecto: Deberes y Derechos</div>
+          <div class="site-sub">Guía interactiva para estudiantes</div>
+        </div>
+      </div>
+
+      <nav aria-label="Principal">
+        <a class="back" href="index.html" style="margin-right:8px;">← Volver</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="hero-left">
+      <h1>Derechos laborales en la República Dominicana</h1>
+      <p class="lead">Estos son los derechos laborales más relevantes recogidos en la normativa nacional. Cada tarjeta incluye un ejemplo práctico para que puedas identificar cómo aplican en el día a día.</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="grid" aria-label="Lista de derechos">
+
+      <article class="card">
+        <h3>Salario justo y pago a tiempo</h3>
+        <p>El trabajador tiene derecho a recibir una remuneración suficiente que le permita cubrir necesidades básicas y que sea pagada puntualmente según lo acordado en el contrato o por la ley laboral.</p>
+        <div class="example">Ejemplo: Recibir el salario completo en la fecha acordada (quincena o mes) y conservar comprobantes o recibos como prueba del pago.</div>
+      </article>
+
+      <article class="card">
+        <h3>Libertad sindical</h3>
+        <p>Los trabajadores pueden organizarse, afiliarse o formar sindicatos sin represalias, para representar intereses colectivos, negociar condiciones y proteger derechos laborales.</p>
+        <div class="example">Ejemplo: Un grupo de empleados forma un sindicato para negociar una mejora en las condiciones de trabajo y salarios.</div>
+      </article>
+
+      <article class="card">
+        <h3>Capacitación profesional</h3>
+        <p>Los trabajadores tienen derecho a recibir formación y actualización relacionadas con sus funciones, ya sea provista por el empleador o mediante acuerdos que mejoren habilidades y seguridad.</p>
+        <div class="example">Ejemplo: Participar en cursos de capacitación sobre manejo de equipos o atención al cliente ofrecidos por la empresa.</div>
+      </article>
+
+      <article class="card">
+        <h3>Vacaciones</h3>
+        <p>Tras completar el período mínimo exigido por la ley (normalmente un año de servicio continuo), el trabajador adquiere derecho a un descanso anual remunerado cuya duración aumenta con la antigüedad.</p>
+        <div class="example">Ejemplo: Un empleado con más de un año de servicio tiene derecho a 14 días laborables de vacaciones; con más de 5 años, puede tener 18 días.</div>
+      </article>
+
+      <article class="card">
+        <h3>Seguridad y salud en el trabajo</h3>
+        <p>El empleador debe garantizar condiciones laborales seguras, equipos de protección adecuados y formación en prevención de riesgos para evitar accidentes y enfermedades ocupacionales.</p>
+        <div class="example">Ejemplo: En una obra, la empresa suministra cascos, chalecos y entrenamiento para reducir riesgos laborales.</div>
+      </article>
+
+      <article class="card">
+        <h3>Integridad y dignidad</h3>
+        <p>Protección frente a tratos degradantes o vejatorios, resguardo de la intimidad y trato respetuoso en el centro laboral; la dignidad del trabajador es un principio que debe respetarse siempre.</p>
+        <div class="example">Ejemplo: El trabajador no debe ser sometido a insultos o humillaciones por parte de supervisores o compañeros; si ocurre, puede denunciarlo.</div>
+      </article>
+
+      <article class="card">
+        <h3>Licencias remuneradas</h3>
+        <p>Permisos con remuneración por motivos específicos como maternidad, paternidad, enfermedad, matrimonio, fallecimiento de familiares directos o nacimiento, según plazos establecidos en la normativa.</p>
+        <div class="example">Ejemplo: Licencia por matrimonio (por ejemplo 5 días) o por fallecimiento de un familiar directo (3 días) con salario garantizado.</div>
+      </article>
+
+      <article class="card">
+        <h3>Protección contra la discriminación</h3>
+        <p>Prohibición de trato discriminatorio por sexo, edad, raza, religión, discapacidad u otras condiciones no vinculadas con la capacidad laboral; igualdad de oportunidades en contratación y condiciones.</p>
+        <div class="example">Ejemplo: Dos candidatos con similar formación y experiencia deben ser evaluados por méritos, no por género o raza.</div>
+      </article>
+
+      <article class="card">
+        <h3>Salario de Navidad (Regalía Pascual)</h3>
+        <p>Pago anual equivalente a la doceava parte del salario ordinario devengado en el año, con reglas específicas de cálculo y exenciones fiscales en los límites que determine la ley.</p>
+        <div class="example">Ejemplo: Calcular 1/12 del total de salarios ordinarios recibidos durante el año para determinar el monto de la regalía.</div>
+      </article>
+
+      <article class="card">
+        <h3>Días de descanso y feriados</h3>
+        <p>Derecho a un descanso semanal ininterrumpido (por ejemplo 36 horas) y a disfrutar de los feriados oficiales; el trabajo en esos días suele generar compensación adicional o día compensatorio.</p>
+        <div class="example">Ejemplo: Si trabajas en tu día de descanso, podrías recibir pago doble o un día de descanso adicional según lo pactado.</div>
+      </article>
+
+      <article class="card">
+        <h3>Permisos laborales</h3>
+        <p>Permisos remunerados por situaciones puntuales previstas en la ley (matrimonio, fallecimiento de familiares directos, nacimiento de hijo) que protegen el salario del trabajador durante esos días.</p>
+        <div class="example">Ejemplo: Solicitar permiso por nacimiento de un hijo y recibir los días con salario según la normativa.</div>
+      </article>
+
+      <article class="card">
+        <h3>Preaviso</h3>
+        <p>Plazo que debe darse antes de terminar un contrato por tiempo indefinido sin causa justa; la duración depende de la antigüedad (por ejemplo 7, 14 o 28 días) y su incumplimiento puede generar indemnización.</p>
+        <div class="example">Ejemplo: Un trabajador con más de 1 año de servicio debe recibir 28 días de preaviso o el pago equivalente si no se otorga.</div>
+      </article>
+
+      <article class="card">
+        <h3>Acoso laboral y sexual</h3>
+        <p>Conductas de hostigamiento o trato ofensivo que atentan contra la dignidad y salud del trabajador; existen mecanismos para denunciar, investigar y sancionar estas conductas.</p>
+        <div class="example">Ejemplo: Denunciar ante recursos humanos o el Ministerio de Trabajo comportamientos repetidos de humillación, intimidación o acoso sexual.</div>
+      </article>
+
+    </section>
+
+    <div class="back-row" style="padding:0 18px 40px;">
+      <a class="back" href="index.html">← Volver al proyecto</a>
+    </div>
+  </main>
+
+  <footer style="text-align:center;padding:18px 0;color:#374151;">
+    © 2025 Derechos y Deberes — Rosa Carolina
+  </footer>
+
+</body>
+</html>
+

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz — Derechos y Deberes</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Estilos coherentes con el proyecto (azul, gris, blanco, negro) */
+    :root{
+      --primary:#0f4fb8;
+      --accent:#2b6cb0;
+      --muted:#6b7280;
+      --bg:#f1f5f9;
+      --card:#ffffff;
+      --success:#16a34a;
+      --danger:#ef4444;
+    }
+    body{ background:var(--bg); font-family: 'Segoe UI', Inter, Arial, sans-serif; color:#071023; margin:0; -webkit-font-smoothing:antialiased; }
+    .site-header{
+      background:linear-gradient(90deg,var(--primary),var(--accent));
+      color:#fff; padding:14px 18px; position:sticky; top:0; z-index:80;
+    }
+    .header-inner{ max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand{ display:flex; gap:12px; align-items:center; }
+    .logo{ width:56px; height:56px; border-radius:8px; object-fit:cover; }
+    .site-title{ margin:0; font-size:.95rem; font-weight:800; color:#fff; }
+    .site-sub{ margin:0; color:rgba(255,255,255,0.9); font-size:0.9rem; }
+
+    .container{ max-width:1100px; margin:22px auto; padding:0 18px; }
+
+    .card{ background:var(--card); padding:18px; border-radius:12px; box-shadow:0 14px 36px rgba(7,16,35,0.06); }
+
+    .quiz-panel{ max-width:900px; margin:18px auto; }
+
+    .progress-bar{ height:12px; background:#eef6ff; border-radius:999px; overflow:hidden; margin-bottom:12px; }
+    #progressInner{ height:100%; width:0; background:linear-gradient(90deg,#8ec5ff,var(--primary)); transition:width .28s ease; }
+
+    .qmeta{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; color:var(--muted); font-weight:700; }
+    .qtext{ font-size:1.1rem; margin:10px 0; color:#071023; }
+
+    .options-grid{ display:grid; gap:10px; margin-top:8px; }
+    .option-btn{
+      padding:12px; border-radius:10px; border:1px solid #e6effc; background:linear-gradient(180deg,#fff,#fbfdff);
+      cursor:pointer; text-align:left; font-weight:700;
+    }
+    .option-btn.selected{ border-color:var(--primary); box-shadow:0 6px 20px rgba(15,79,184,0.06); }
+    .option-btn.correct{ border-color:var(--success); background:rgba(22,163,74,0.06); }
+    .option-btn.incorrect{ border-color:var(--danger); background:rgba(239,68,68,0.06); }
+
+    .controls{ display:flex; gap:10px; margin-top:12px; align-items:center; }
+    .btn{ padding:10px 14px; border-radius:10px; font-weight:800; cursor:pointer; border:0; }
+    .btn.primary{ background:var(--primary); color:#fff; }
+    .btn.ghost{ background:transparent; border:2px solid rgba(7,16,35,0.06); color:var(--muted); }
+    .btn.outline{ background:transparent; border:2px solid var(--primary); color:var(--primary); }
+
+    #feedback{ margin-top:10px; font-weight:700; }
+
+    .live-stats{ color:var(--muted); margin-top:10px; font-weight:700; }
+
+    .result-panel{ text-align:center; margin-top:14px; }
+
+    .qr-preview{ width:86px; height:86px; object-fit:contain; border-radius:8px; border:1px solid #e6effc; padding:6px; background:#fff; }
+
+    @media (max-width:920px){
+      .header-inner{ flex-direction:column; align-items:flex-start; gap:8px; }
+      .quiz-panel{ padding:0 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="imagenes/g.png" alt="Logo" class="logo">
+        <div>
+          <div class="site-title">Derechos & Deberes</div>
+          <div class="site-sub">Quiz interactivo — Verifica lo que aprendiste</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="index.html" class="btn ghost" style="color:white;border-color:rgba(255,255,255,0.12);">Volver al proyecto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="quiz-panel card" aria-labelledby="quizTitle">
+      <h2 id="quizTitle" style="margin:0 0 8px 0; color:var(--primary);">Quiz — Derechos y Deberes (10 preguntas)</h2>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+        <div style="display:flex;gap:12px;align-items:center;">
+          <div style="font-weight:800;color:var(--muted);">Progreso</div>
+          <div class="progress-bar" style="width:320px;"><div id="progressInner"></div></div>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:center;">
+          <div style="text-align:right;">
+            <div style="font-weight:800;color:var(--muted);">Buenas</div>
+            <div id="live-good" style="font-size:1.05rem;font-weight:800;color:var(--primary);">0</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:800;color:var(--muted);">Malas</div>
+            <div id="live-bad" style="font-size:1.05rem;font-weight:800;color:var(--danger);">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qmeta">
+        <div>Pregunta <strong id="qIndex">1</strong> de <strong id="qTotal">10</strong></div>
+      </div>
+
+      <div id="qText" class="qtext card" style="padding:14px; margin-bottom:8px;">Pregunta...</div>
+
+      <div id="options" class="options-grid" role="list"></div>
+
+      <div id="feedback" aria-live="polite"></div>
+
+      <div class="controls">
+        <button id="prevQ" class="btn ghost">Anterior</button>
+        <button id="nextQ" class="btn primary" disabled>Siguiente</button>
+        <button id="finishQ" class="btn outline" style="display:none">Finalizar</button>
+        <button id="retryBtn" class="btn ghost" style="display:none; margin-left:auto;">Reintentar</button>
+      </div>
+
+      <div id="resultPanel" class="result-panel" style="display:none;">
+        <h3 style="color:var(--primary);">Resultado final</h3>
+        <p id="resultText" style="font-weight:800;"></p>
+        <p id="resultPhrase" style="font-weight:900;color:var(--primary);"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer style="text-align:center;padding:18px 0;color:#374151;">
+    © 2025 Derechos y Deberes — Rosa Carolina
+  </footer>
+
+  <script>
+    // Banco de preguntas integrado (10 preguntas)
+    const quizBank = [
+      { q: "¿Es un derecho recibir salario a tiempo?", options: ["Sí", "No", "Solo si el empleador quiere"], correct: 0, explain: "El salario debe pagarse según lo acordado; guarda recibos." },
+      { q: "¿Las horas extras deben pagarse con recargo?", options: ["Sí", "No", "Depende"], correct: 0, explain: "La ley exige recargo por horas extras." },
+      { q: "¿Las vacaciones suelen adquirirse tras un año de trabajo?", options: ["Sí", "No", "Depende"], correct: 0, explain: "Tras un año se adquiere derecho a vacaciones pagadas." },
+      { q: "¿La seguridad social incluye atención médica?", options: ["Sí", "No", "Solo en algunos trabajos"], correct: 0, explain: "La seguridad social cubre salud y pensiones." },
+      { q: "¿Está permitido discriminar por género?", options: ["No", "Sí", "Solo en algunos casos"], correct: 0, explain: "La discriminación está prohibida." },
+      { q: "¿Es deber respetar normas de la empresa?", options: ["Sí", "No", "Solo si están por escrito"], correct: 0, explain: "Las normas mantienen orden y seguridad." },
+      { q: "¿Debes reportar un accidente laboral?", options: ["Sí", "No", "Solo si hay lesión grave"], correct: 0, explain: "Reportar activa protección y atención." },
+      { q: "¿Es buena práctica conservar recibos de pago?", options: ["Sí", "No", "Solo si son montos grandes"], correct: 0, explain: "Los recibos prueban el pago." },
+      { q: "¿El empleador debe garantizar condiciones seguras?", options: ["Sí", "No", "Solo en trabajos peligrosos"], correct: 0, explain: "La empresa debe proteger la salud del trabajador." },
+      { q: "¿Ante discriminación, documentar y denunciar?", options: ["Sí", "No", "Responder con agresión"], correct: 0, explain: "Documentar ayuda a presentar pruebas." }
+    ];
+
+    // Estado
+    let currentIndex = 0;
+    let userAnswers = new Array(quizBank.length).fill(null);
+    let liveGood = 0, liveBad = 0;
+
+    // Referencias UI
+    const qIndexEl = document.getElementById('qIndex');
+    const qTotalEl = document.getElementById('qTotal');
+    const qTextEl = document.getElementById('qText');
+    const optionsEl = document.getElementById('options');
+    const prevBtn = document.getElementById('prevQ');
+    const nextBtn = document.getElementById('nextQ');
+    const finishBtn = document.getElementById('finishQ');
+    const feedbackEl = document.getElementById('feedback');
+    const progressInner = document.getElementById('progressInner');
+    const liveGoodEl = document.getElementById('live-good');
+    const liveBadEl = document.getElementById('live-bad');
+    const resultPanel = document.getElementById('resultPanel');
+    const resultText = document.getElementById('resultText');
+    const resultPhrase = document.getElementById('resultPhrase');
+    const retryBtn = document.getElementById('retryBtn');
+
+    // Inicializar
+    function initQuiz(){
+      currentIndex = 0;
+      userAnswers = new Array(quizBank.length).fill(null);
+      liveGood = 0; liveBad = 0;
+      updateLiveStats();
+      qTotalEl.textContent = quizBank.length;
+      renderQuestion();
+      feedbackEl.textContent = '';
+      resultPanel.style.display = 'none';
+      retryBtn.style.display = 'none';
+      finishBtn.style.display = 'none';
+      nextBtn.disabled = true;
+      progressInner.style.width = '0%';
+    }
+
+    function renderQuestion(){
+      const q = quizBank[currentIndex];
+      qIndexEl.textContent = currentIndex + 1;
+      qTextEl.textContent = q.q;
+      optionsEl.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.type = 'button';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          // si ya respondida, ignorar cambios que sumen múltiples veces
+          if(userAnswers[currentIndex] === null){
+            userAnswers[currentIndex] = idx;
+            if(idx === q.correct){
+              liveGood++;
+              feedbackEl.textContent = '✅ Correcto. ' + q.explain;
+              feedbackEl.style.color = 'var(--success)';
+              btn.classList.add('correct');
+            } else {
+              liveBad++;
+              feedbackEl.textContent = '❌ Incorrecto. ' + q.explain;
+              feedbackEl.style.color = 'var(--danger)';
+              btn.classList.add('incorrect');
+            }
+            updateLiveStats();
+          } else {
+            // permitir cambiar respuesta: ajustar contadores
+            const prev = userAnswers[currentIndex];
+            if(prev !== idx){
+              if(prev === q.correct) liveGood--;
+              else liveBad--;
+              userAnswers[currentIndex] = idx;
+              if(idx === q.correct) { liveGood++; feedbackEl.textContent = '✅ Correcto. ' + q.explain; feedbackEl.style.color = 'var(--success)'; }
+              else { liveBad++; feedbackEl.textContent = '❌ Incorrecto. ' + q.explain; feedbackEl.style.color = 'var(--danger)'; }
+              updateLiveStats();
+            }
+          }
+
+          // marca visual
+          optionsEl.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+
+          nextBtn.disabled = false;
+          if(currentIndex === quizBank.length - 1) finishBtn.style.display = 'inline-block';
+        };
+        optionsEl.appendChild(btn);
+      });
+
+      prevBtn.style.display = currentIndex === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = currentIndex === quizBank.length - 1 ? 'none' : 'inline-block';
+      nextBtn.disabled = userAnswers[currentIndex] === null;
+      finishBtn.style.display = (currentIndex === quizBank.length - 1 && userAnswers[currentIndex] !== null) ? 'inline-block' : 'none';
+      progressInner.style.width = `${Math.round((currentIndex/quizBank.length)*100)}%`;
+    }
+
+    function updateLiveStats(){
+      liveGoodEl.textContent = liveGood;
+      liveBadEl.textContent = liveBad;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if(currentIndex > 0){ currentIndex--; renderQuestion(); feedbackEl.textContent=''; }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if(userAnswers[currentIndex] === null){
+        feedbackEl.textContent = 'Selecciona una opción antes de continuar.';
+        feedbackEl.style.color = 'var(--danger)';
+        return;
+      }
+      if(currentIndex < quizBank.length - 1){ currentIndex++; renderQuestion(); feedbackEl.textContent=''; }
+    });
+
+    finishBtn.addEventListener('click', () => {
+      if(userAnswers.includes(null)){
+        feedbackEl.textContent = 'Responde todas las preguntas antes de finalizar.';
+        feedbackEl.style.color = 'var(--danger)';
+        return;
+      }
+      let correct = 0;
+      quizBank.forEach((q,i) => { if(q.correct === userAnswers[i]) correct++; });
+      const percent = Math.round((correct/quizBank.length)*100);
+      resultText.innerHTML = `Obtuviste <strong>${correct}</strong> de <strong>${quizBank.length}</strong> — <strong>${percent}%</strong>.`;
+      let phrase = percent>=90? '¡Excelente!' : percent>=70? '¡Muy bien!' : percent>=50? 'Buen intento.' : 'No te rindas, sigue practicando.';
+      resultPhrase.textContent = phrase;
+      resultPanel.style.display = 'block';
+      retryBtn.style.display = 'inline-block';
+      // bloquear controles
+      nextBtn.disabled = true;
+      finishBtn.style.display = 'none';
+      progressInner.style.width = '100%';
+    });
+
+    retryBtn.addEventListener('click', initQuiz);
+
+    // Inicializar al cargar
+    document.addEventListener('DOMContentLoaded', initQuiz);
+  </script>
+</body>
+</html>

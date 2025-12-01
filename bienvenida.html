@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bienvenida — Proyecto: Deberes y Derechos</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{
+      --primary: #0f4fb8;
+      --accent: #2b6cb0;
+      --muted: #6b7280;
+      --card-bg: #ffffff;
+      --bg: #f1f5f9;
+    }
+
+    body { background:var(--bg); color:#071023; font-family: 'Segoe UI', Inter, Arial, sans-serif; margin:0; }
+
+    .site-header {
+      background: linear-gradient(90deg,var(--primary),var(--accent));
+      color: white;
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 80;
+    }
+    .header-inner { max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { display:flex; gap:12px; align-items:center; }
+    .logo { width:56px; height:56px; object-fit:cover; border-radius:8px; }
+    .site-title { margin:0; font-size:1.05rem; font-weight:800; color:#fff; }
+    .site-sub { margin:0; color:rgba(255,255,255,0.9); font-size:0.95rem; }
+
+    .page-hero { max-width:1100px; margin:36px auto; padding:18px; text-align:center; }
+
+    h1{ margin:0; color:var(--primary); font-size:2rem; font-weight:800; }
+    .lead { color:var(--muted); margin-top:12px; line-height:1.6; font-size:1.05rem; }
+
+    .hero-image { margin-top:24px; }
+    .hero-image img { width:320px; max-width:90%; border-radius:10px; box-shadow:0 12px 30px rgba(7,16,35,0.08); object-fit:cover; }
+
+    .back-row { max-width:1100px; margin:36px auto; padding:0 18px; text-align:center; }
+    .back { display:inline-block; margin-top:12px; padding:10px 16px; border-radius:10px; font-weight:700; text-decoration:none; color:var(--primary); border:2px solid var(--primary); background:transparent; }
+    .back:hover { background:var(--primary); color:white; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="imagenes/g.png" alt="Logo" class="logo">
+        <div>
+          <div class="site-title">Proyecto: Deberes y Derechos</div>
+          <div class="site-sub">Guía interactiva para estudiantes</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <h1>¡Bienvenido!</h1>
+    <p class="lead">Este proyecto forma parte del curso de Secretariado Auxiliar y tiene como objetivo enseñarte de manera clara y práctica los deberes y derechos laborales que todo trabajador debe conocer.</p>
+    
+    <div class="hero-image">
+      <img src="imagenes/grupo-secretariado.jpg" alt="Imagen secretariado">
+    </div>
+  </section>
+
+  <div class="back-row">
+    <a class="back" href="index.html">Ir al Proyecto</a>
+  </div>
+
+  <footer style="text-align:center;padding:18px 0;color:#374151;">
+    © 2025 Derechos y Deberes — Rosa Carolina
+  </footer>
+
+</body>
+</html>

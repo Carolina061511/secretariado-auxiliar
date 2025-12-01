@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Proyecto: Deberes y Derechos</title>
+
+  <style>
+    :root{
+      --primary:#0f4fb8;
+      --accent:#2b6cb0;
+      --muted:#6b7280;
+      --bg:#f1f5f9;
+      --card:#fff;
+    }
+
+    body{
+      margin:0;
+      font-family:sans-serif;
+      background:var(--bg);
+      color:#071023;
+    }
+
+    header{
+      background:linear-gradient(90deg,#0f4fb8,#2b6cb0);
+      padding:14px 18px;
+      color:white;
+      position:sticky;
+      top:0;
+      z-index:50;
+    }
+
+    header .inner{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    header h1{
+      margin:0;
+      font-size:1.2rem;
+    }
+
+    /* Contenedor principal */
+    .container{
+      max-width:1100px;
+      margin:40px auto;
+      padding:20px;
+    }
+
+    h2{
+      color:var(--primary);
+      margin-bottom:10px;
+    }
+
+    p{
+      color:var(--muted);
+      line-height:1.5;
+    }
+
+    /* Tarjetas */
+    .card-grid{
+      display:grid;
+      gap:20px;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      margin-top:30px;
+    }
+
+    .card{
+      background:var(--card);
+      padding:20px;
+      border-radius:14px;
+      box-shadow:0 12px 30px rgba(7,16,35,0.08);
+      transition:transform 200ms ease, box-shadow 200ms ease;
+    }
+
+    .card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 20px 45px rgba(7,16,35,0.12);
+    }
+
+    .card h3{
+      margin:0 0 10px 0;
+      color:var(--primary);
+    }
+
+    .btn{
+      display:inline-block;
+      background:var(--primary);
+      color:white;
+      padding:10px 14px;
+      margin-top:10px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    footer{
+      margin-top:40px;
+      padding:20px;
+      text-align:center;
+      color:#374151;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="inner">
+    <h1>Proyecto: Deberes y Derechos</h1>
+  </div>
+</header>
+
+<main class="container">
+  <h2>Contenido del Proyecto</h2>
+  <p>
+    Explora cada sección para aprender sobre los deberes y derechos laborales
+    establecidos en el Código de Trabajo de la República Dominicana (Ley 16-92).
+  </p>
+
+  <div class="card-grid">
+
+    <div class="card">
+      <h3>Derechos Laborales</h3>
+      <p>Aprende cuáles son los derechos fundamentales que protegen a todo trabajador.</p>
+      <a href="derechos.html" class="btn">Entrar</a>
+    </div>
+
+    <div class="card">
+      <h3>Deberes Laborales</h3>
+      <p>Conoce las responsabilidades básicas de los trabajadores dentro del ámbito laboral.</p>
+      <a href="deberes.html" class="btn">Entrar</a>
+    </div>
+
+    <div class="card">
+      <h3>Quiz Interactivo</h3>
+      <p>Demuestra tus conocimientos con 10 preguntas y retroalimentación inmediata.</p>
+      <a href="quiz.html" class="btn">Realizar Quiz</a>
+    </div>
+
+    <div class="card">
+  <h3>Recursos</h3>
+  <p>Accede a materiales complementarios como códigos QR, folletos y documentos útiles para el proyecto.</p>
+  <a href="recursos.html" class="btn">Ver Recursos</a>
+</div>
+
+  </div>
+<div class="back-row" style="text-align:center; margin:30px 0;">
+  <a href="bienvenida.html" class="back">← Volver a la Bienvenida</a>
+</div>
+
+
+</main>
+
+<footer>
+  © 2025 — Proyecto Deberes y Derechos · Rosa Carolina  
+</footer>
+
+</body>
+</html>
